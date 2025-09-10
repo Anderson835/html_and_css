@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Lihohe - Bienvenido</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Header con logo y navegación -->
+  <header class="header">
+    <div class="logo-header">
+      <h1>Café Lihohe</h1>
+    </div>
+    <div class="header-controls">
+      <nav class="nav-buttons">
+        <a href="login.html" class="btn-start">Iniciar Sesión</a>
+        <a href="registro.html" class="btn-register">Registrarse</a>
+      </nav>
+      <!-- Theme Toggle -->
+      <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección de productos -->
+  <section class="products-section">
+    <h2>Nuestros Productos</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">
+          <img src="img/cafe expreso.png" alt="Café Expresso" class="product-img">
+        </div>
+        <h3>Café Expresso</h3>
+        <p>El clásico italiano con crema dorada</p>
+        <p class="product-description">Intenso y concentrado, perfecto para despertar tus sentidos. Preparado con granos selectos y extracción perfecta.</p>
+      </div>
+      
+      <div class="product-card">
+        <div class="product-image">
+          <img src="img/cappuchino.png" alt="Cappuccino" class="product-img">
+        </div>
+        <h3>Cappuccino</h3>
+        <p>Perfecto balance de café y leche</p>
+        <p class="product-description">La proporción ideal: un tercio de espresso, un tercio de leche vaporizada y un tercio de espuma cremosa.</p>
+      </div>
+      
+      <div class="product-card">
+        <div class="product-image">
+          <img src="img/latte.png" alt="Latte" class="product-img">
+        </div>
+        <h3>Latte</h3>
+        <p>Suave y cremoso para cualquier momento</p>
+        <p class="product-description">Leche vaporizada suavemente mezclada con espresso, creando una bebida sedosa y delicadamente dulce.</p>
+      </div>
+      
+      <div class="product-card">
+        <div class="product-image">
+          <img src="img/mocha.png" alt="Mocha" class="product-img">
+        </div>
+        <h3>Mocha</h3>
+        <p>Chocolate y café en perfecta armonía</p>
+        <p class="product-description">La combinación perfecta de espresso, chocolate premium y leche cremosa. Un placer indulgente para el paladar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer con información -->
+  <footer class="footer">
+    <p>Disfruta de la mejor experiencia cafetera</p>
+  </footer>
+
+  <script>
+    // Sistema de tema oscuro/claro
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const themeIcon = document.querySelector('.theme-icon');
+    
+    // Verificar tema guardado
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+    
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+    
+    function updateThemeIcon(theme) {
+      // Sin emojis, solo el toggle visual
+    }
+  </script>
+</body>
+</html>
